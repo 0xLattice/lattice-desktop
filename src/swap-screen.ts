@@ -3,7 +3,7 @@
 // a restore from a recovery file the shell reads (the page's own file input
 // is hidden: its file's key would pass through the page) above it, and the
 // servers folded away below them: Bitcoin through mempool.space's Esplora or
-// your own, and NEX through a public Nexus node, this app's, or yours by URL,
+// your own, and NX through a public Nexus node, this app's, or yours by URL,
 // as Sparrow chooses a public server or your own. The page's own Esplora and
 // Nexus fields are hidden (desktop.css), and its relays and relay directory
 // are the operator's (the shell's swap/settings.json), its fields for them
@@ -83,7 +83,7 @@ function serversForm(save: (esplora: string | null, nexus: NexusChoice) => Promi
   const nexusUrl = h("input", { type: "text", spellcheck: "false", placeholder: "https://…", "aria-label": "Your Nexus node URL" }) as HTMLInputElement;
   const nexusHint = h("p", { class: "muted" }, "Its public read port, started with --public-submit: an https URL.");
   const nexusState = h("p", { class: "muted", role: "status" });
-  const nexusTrust = h("p", { class: "muted" }, `You trust ${PUBLIC_NEXUS} for how deep the seller's NEX lock is: keep amounts small.`);
+  const nexusTrust = h("p", { class: "muted" }, `You trust ${PUBLIC_NEXUS} for how deep the seller's NX lock is: keep amounts small.`);
   const toast = h("div", { class: "toast", role: "status" });
   const shown = () => {
     url.hidden = bitcoin.value !== "own";
@@ -157,7 +157,7 @@ function serversForm(save: (esplora: string | null, nexus: NexusChoice) => Promi
 
 /**
  * The Swap screen, its page mounted until `back` or until the screen leaves
- * the document. `nexAddress` fills the page's "Send NEX to" while it is empty:
+ * the document. `nexAddress` fills the page's "Send NX to" while it is empty:
  * the active account's address.
  */
 export async function swapScreen(nexAddress: string | null, back: () => void): Promise<HTMLElement> {
@@ -211,7 +211,7 @@ export async function swapScreen(nexAddress: string | null, back: () => void): P
     }
   };
 
-  // The page's "Send NEX to", whenever it is shown empty.
+  // The page's "Send NX to", whenever it is shown empty.
   const filled = new WeakSet<Element>();
   const fill = () => {
     const to = page.querySelector<HTMLInputElement>("input#to");

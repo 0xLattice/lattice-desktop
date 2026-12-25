@@ -1,9 +1,9 @@
-//! Buying NEX with BTC: lattice-swap's native buyer engine (`swap::app`)
+//! Buying NX with BTC: lattice-swap's native buyer engine (`swap::app`)
 //! behind the commands the website's driver offers a page (`Wallet` and
 //! `Buyer` in lattice-swap's web/driver), as eigenwallet runs its swap
 //! engine in its Tauri backend.
 //!
-//! - Bitcoin is read through an Esplora, mempool.space's by default; NEX
+//! - Bitcoin is read through an Esplora, mempool.space's by default; NX
 //!   through the public read node [`PUBLIC_NEXUS`] by default, with no
 //!   cookie, or this app's own node, on the pinned loopback RPC port with
 //!   its cookie, which the engine reads again whenever the node restarts.
@@ -975,7 +975,7 @@ fn policy(btc_amount: u64, price: u64, network: Network) -> Value {
     policy
 }
 
-/// A swap of `offer` at `btc_amount` and `price`, its NEX to `nex_address`,
+/// A swap of `offer` at `btc_amount` and `price`, its NX to `nex_address`,
 /// started on an engine thread: its id. `config` is the engine's config as
 /// the settings saved say it, read again on the engine's lock, where the
 /// settings are saved: refused if they moved on meanwhile, and while a swap
@@ -1422,7 +1422,7 @@ pub async fn swap_lock_fee(app: AppHandle, btc_amount: u64) -> Result<u64> {
 }
 
 /// Starts a swap of `offer` (an offer's text, as `swap_offers` lists it)
-/// for `btc_amount` sat at `price`, its NEX to `nex_address`: its id. Every
+/// for `btc_amount` sat at `price`, its NX to `nex_address`: its id. Every
 /// other bound is the engine's default, never the page's. The wallet is
 /// opened first if it is not.
 #[tauri::command]
@@ -1564,7 +1564,7 @@ fn safe(value: &Value) -> bool {
 }
 
 /// The offers in a relay's board, `body`, for `network` and the Nexus of
-/// `genesis`, cheapest NEX first, as the website lists them. Left out: an
+/// `genesis`, cheapest NX first, as the website lists them. Left out: an
 /// offer that does not decode or is not signed by its seller, any past the
 /// first [`MAX_OFFERS`], one at a price of 0, and one with a number the
 /// page cannot hold exactly. The page leaves out one that names another
@@ -3169,7 +3169,7 @@ mod tests {
             ..Bounds::DEFAULT
         };
         assert_eq!(parsed.bounds, opted);
-        // The engine takes mainnet NEX for signet BTC only so opted in.
+        // The engine takes mainnet NX for signet BTC only so opted in.
         let genesis = swap_nexus_tx::MAINNET_GENESIS;
         assert!(swap::offer::check_networks(Network::Signet, genesis, true).is_ok());
         assert!(swap::offer::check_networks(Network::Signet, genesis, false).is_err());

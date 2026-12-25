@@ -179,7 +179,7 @@ test("the Swap screen runs a swap on the shell's engine: prepare, fund, status, 
   const { doc, harness, calls, text, button, mount, start, settle } = await page(t);
   await mount();
 
-  // The board is the shell's, and the NEX goes to the account in use.
+  // The board is the shell's, and the NX goes to the account in use.
   await until("the offer", () => text().includes("best of 1"));
   assert.equal((doc.querySelector("input#to") as HTMLInputElement).value, ACCOUNT);
   await start();
@@ -256,7 +256,7 @@ test("a start refused for a swap the page does not show says so plainly", async 
   });
   await mount();
   await start();
-  await until("the refusal", () => text().includes("A past swap is asking its seller for your NEX; try again shortly."));
+  await until("the refusal", () => text().includes("A past swap is asking its seller for your NX; try again shortly."));
   assert.ok(!text().includes("swap-p"));
 });
 
@@ -277,7 +277,7 @@ test("a stalled swap stays stalled until a status shows progress", async (t) => 
   await settle();
   assert.ok(text().includes("The swap is stalled"));
   assert.ok(text().includes("the seller is quiet"));
-  // Progress: the NEX lock is seen.
+  // Progress: the NX lock is seen.
   await harness.emit("swap-status", swapping({ nexLock: 0 }));
   await until("not stalled", () => !text().includes("The swap is stalled"));
 });
@@ -497,14 +497,14 @@ test("Nexus is read on the public node until your node is chosen, a refused save
   doc.head.append(style);
   await mount();
   const server = doc.querySelector('select[aria-label="Nexus server"]') as HTMLSelectElement;
-  const trust = [...doc.querySelectorAll("p")].find((p) => p.textContent?.includes("how deep the seller's NEX lock is"))!;
+  const trust = [...doc.querySelectorAll("p")].find((p) => p.textContent?.includes("how deep the seller's NX lock is"))!;
   const choose = (value: string) => {
     server.value = value;
     server.dispatchEvent(new window.Event("change", { bubbles: true }));
   };
   await until("public's status", () => text().includes("Connected to lattice-mainnet-read.fly.dev"));
   assert.equal(server.value, "public");
-  assert.equal(trust.textContent, "You trust lattice-mainnet-read.fly.dev for how deep the seller's NEX lock is: keep amounts small.");
+  assert.equal(trust.textContent, "You trust lattice-mainnet-read.fly.dev for how deep the seller's NX lock is: keep amounts small.");
   assert.ok(!trust.hidden);
 
   // Your node: saved, its status its own, no trust note.
@@ -599,7 +599,7 @@ test("Nexus can be read on your own node by URL: https, checked by the shell, a 
   const server = doc.querySelector('select[aria-label="Nexus server"]') as HTMLSelectElement;
   const url = doc.querySelector('input[aria-label="Your Nexus node URL"]') as HTMLInputElement;
   const hint = [...doc.querySelectorAll("p")].find((p) => p.textContent?.includes("--public-submit"))!;
-  const trust = [...doc.querySelectorAll("p")].find((p) => p.textContent?.includes("how deep the seller's NEX lock is"))!;
+  const trust = [...doc.querySelectorAll("p")].find((p) => p.textContent?.includes("how deep the seller's NX lock is"))!;
   await until("public's status", () => text().includes("Connected to lattice-mainnet-read.fly.dev"));
   assert.ok(url.hidden && hint.hidden, "no URL for the public node");
   server.value = "remote";

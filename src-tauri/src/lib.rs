@@ -23,7 +23,7 @@
 //! - `save_backup`: an encrypted wallet backup as a new 0600 text file in
 //!   ~/Downloads (the webview has no downloads of its own).
 //! - `print_page`: the webview's print dialog (it has no `window.print`).
-//! - `swap_*`: buying NEX with BTC, on lattice-swap's native engine (see
+//! - `swap_*`: buying NX with BTC, on lattice-swap's native engine (see
 //!   `swap`), its status sent to the page as events.
 //!
 //! On quit the shell stops the mining loop and the node. While a swap needs

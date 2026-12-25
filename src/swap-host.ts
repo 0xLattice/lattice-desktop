@@ -1,4 +1,4 @@
-// The shell's swap commands and events, typed: buying NEX with BTC on
+// The shell's swap commands and events, typed: buying NX with BTC on
 // lattice-swap's native engine, which runs in the Rust shell (src-tauri/src/
 // swap.rs). The shapes are the website driver's (`Wallet` and `Buyer` in
 // lattice-swap's web/driver), as lattice-swap-web's screens use them.
