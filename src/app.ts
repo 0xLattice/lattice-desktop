@@ -157,7 +157,7 @@ export async function startApp(host: AppHost) {
         label: "Mining", on: "home",
         run: (back) => miningScreen(manager, reads, (saved) => (saved ? nodeScreen(manager, reads, back, host.reload, saved) : back()), host.reload),
       },
-      // Buying NEX with BTC, its NEX to the account in use unless changed.
+      // Buying NX with BTC, its NX to the account in use unless changed.
       // Loaded when opened: its screens are Preact (.tsx), which the Node
       // harness that runs this file does not load.
       {

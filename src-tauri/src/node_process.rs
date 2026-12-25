@@ -517,7 +517,7 @@ fn spawn(app: &AppHandle, root: &Path, port: Option<u16>) -> Result<(Child, Vec<
     Ok((child, readers))
 }
 
-/// Pins `port` for `node_http`; the swap wallet reaches NEX on it, opened again on a new one.
+/// Pins `port` for `node_http`; the swap wallet reaches NX on it, opened again on a new one.
 fn pin(app: &AppHandle, port: Option<u16>) {
     let state = app.state::<PinnedPort>();
     let Ok(mut pinned) = state.0.lock() else { return };

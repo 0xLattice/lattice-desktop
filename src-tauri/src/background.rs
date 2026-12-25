@@ -51,13 +51,13 @@ pub(crate) enum Notice {
     Locked,
     /// The swap is cancelled and the BTC refund is under way.
     Refunding,
-    /// The seller took the BTC; the NEX was asked for, and is again at
+    /// The seller took the BTC; the NX was asked for, and is again at
     /// each start.
     Punished,
     Refunded,
-    /// The NEX has arrived.
+    /// The NX has arrived.
     Received,
-    /// A punished swap got its NEX after all.
+    /// A punished swap got its NX after all.
     Recovered,
 }
 
@@ -74,13 +74,13 @@ impl Notice {
             ),
             Notice::Punished => (
                 "Swap punished",
-                "The seller took the BTC. If it locked NEX, Lattice asks it to release the NEX, and asks again each time it starts.",
+                "The seller took the BTC. If it locked NX, Lattice asks it to release the NX, and asks again each time it starts.",
             ),
             Notice::Refunded => ("BTC refunded", "Your BTC is back in your swap wallet."),
-            Notice::Received => ("NEX received", "Your NEX is in your address."),
+            Notice::Received => ("NX received", "Your NX is in your address."),
             Notice::Recovered => (
-                "NEX recovered",
-                "The seller took the BTC, and Lattice claimed your NEX.",
+                "NX recovered",
+                "The seller took the BTC, and Lattice claimed your NX.",
             ),
         }
     }
@@ -121,9 +121,9 @@ fn status_line(status: Option<&Value>) -> String {
         status["step"].as_str().unwrap_or_default(),
         status["outcome"].as_str(),
     ) {
-        (_, Some("swapped")) => "Swap complete: NEX received".into(),
+        (_, Some("swapped")) => "Swap complete: NX received".into(),
         (_, Some("refunded")) => "Swap ended: BTC refunded".into(),
-        (_, Some("punished")) => "Swap punished: asking the seller for the NEX".into(),
+        (_, Some("punished")) => "Swap punished: asking the seller for the NX".into(),
         (_, Some(outcome)) => format!("Swap ended: {outcome}"),
         ("fund-wallet", _) => "Swap: waiting for your BTC deposit".into(),
         ("swapping", _) => match (depth, needed) {
@@ -132,12 +132,12 @@ fn status_line(status: Option<&Value>) -> String {
             }
             _ => "Swap: in progress".into(),
         },
-        ("asking", _) => "Swap punished: asking the seller for the NEX".into(),
-        ("finishing", _) => "Swap: claiming your NEX".into(),
+        ("asking", _) => "Swap punished: asking the seller for the NX".into(),
+        ("finishing", _) => "Swap: claiming your NX".into(),
         ("received", _) => match status["confirmations"]["nexLock"].as_u64() {
-            Some(1) => "Swap: NEX received · 1 Nexus confirmation".into(),
-            Some(depth) => format!("Swap: NEX received · {depth} Nexus confirmations"),
-            None => "Swap: NEX received".into(),
+            Some(1) => "Swap: NX received · 1 Nexus confirmation".into(),
+            Some(depth) => format!("Swap: NX received · {depth} Nexus confirmations"),
+            None => "Swap: NX received".into(),
         },
         ("refunding", _) => "Swap: refunding your BTC".into(),
         ("cancelled", _) => "Swap cancelled".into(),
@@ -197,7 +197,7 @@ impl Tracker {
         let id = status["swapId"].as_str()?.to_string();
         // Known punished before this report: a punish already said, or one
         // resumed to ask again. A punish in this run goes from refunding
-        // straight to asking the seller for the NEX, with no outcome yet;
+        // straight to asking the seller for the NX, with no outcome yet;
         // one resumed asking reports that first, maybe before the engine
         // says it was punished, and is not said again.
         let resumed_asking = status["step"] == "asking"
@@ -856,7 +856,7 @@ mod tests {
             None
         );
         // Punished in this run: refunding goes straight to asking, said
-        // once as punished, and the NEX that follows is recovered.
+        // once as punished, and the NX that follows is recovered.
         let mut tracker = Tracker::default();
         assert_eq!(
             tracker.report(&status("r", "refunding", None, Some(80))),
@@ -873,7 +873,7 @@ mod tests {
             Some(Notice::Recovered)
         );
         // Resumed asking, reported before the engine says it was punished:
-        // not said again, and its NEX is recovered.
+        // not said again, and its NX is recovered.
         let mut tracker = Tracker::default();
         assert_eq!(tracker.report(&status("s", "asking", None, None)), None);
         assert_eq!(
@@ -915,19 +915,19 @@ mod tests {
         );
         assert_eq!(
             status_line(Some(&status("a", "asking", None, None))),
-            "Swap punished: asking the seller for the NEX"
+            "Swap punished: asking the seller for the NX"
         );
         let mut received = status("a", "received", None, Some(6));
-        assert_eq!(status_line(Some(&received)), "Swap: NEX received");
+        assert_eq!(status_line(Some(&received)), "Swap: NX received");
         received["confirmations"]["nexLock"] = json!(1);
         assert_eq!(
             status_line(Some(&received)),
-            "Swap: NEX received · 1 Nexus confirmation"
+            "Swap: NX received · 1 Nexus confirmation"
         );
         received["confirmations"]["nexLock"] = json!(30);
         assert_eq!(
             status_line(Some(&received)),
-            "Swap: NEX received · 30 Nexus confirmations"
+            "Swap: NX received · 30 Nexus confirmations"
         );
         assert_eq!(status_line(None), "Swap in progress");
         let mut tracker = Tracker::default();

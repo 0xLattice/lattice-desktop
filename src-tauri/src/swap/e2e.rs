@@ -1,4 +1,4 @@
-//! Whole BTC->NEX swaps through this app's engine: `open_with` and
+//! Whole BTC->NX swaps through this app's engine: `open_with` and
 //! `start_with` as the commands call them, its engine threads and their
 //! `swap-status` reports, and the notices `background` makes of them,
 //! against a regtest bitcoind, a real lattice-node and a lattice-swap CLI
@@ -261,7 +261,7 @@ impl Seen {
         self.notices.lock().unwrap().clone()
     }
 
-    /// Swap `id` ended swapped, its NEX lock counted up while received.
+    /// Swap `id` ended swapped, its NX lock counted up while received.
     fn assert_swapped(&self, id: &str) {
         let statuses = self.of(id);
         let last = statuses.last().unwrap();
@@ -303,7 +303,7 @@ struct World {
     esplora: String,
     key_file: PathBuf,
     seller_nex: String,
-    /// What the seller's NEX address held before the swap.
+    /// What the seller's NX address held before the swap.
     seller_nex_before: u64,
     buyer_nex: String,
     /// Where the blocks mined while a swap runs pay.
@@ -419,7 +419,7 @@ impl World {
                 // Regtest has no fee estimate; nothing is bumped.
                 .args(["--min-btc-fee-rate", "1"])
                 .args(["--fallback-fee-rate", "1", "--max-fee-rate", "1"])
-                // Regtest coins for the node's mainnet-genesis NEX.
+                // Regtest coins for the node's mainnet-genesis NX.
                 .arg("--test-btc-for-mainnet-nex")
                 .arg("--dir")
                 .arg(self.dir.join("seller"))
@@ -480,7 +480,7 @@ impl World {
     }
 
     /// Mines until `done`: Bitcoin, `BTC_BURST` blocks whenever its pool
-    /// holds something; Nexus, a block every round, so the NEX lock and
+    /// holds something; Nexus, a block every round, so the NX lock and
     /// the claim reach the seller's default 12 confirmations.
     fn drive(&self, mut done: impl FnMut() -> bool) {
         let deadline = Instant::now() + Duration::from_secs(900);
@@ -545,7 +545,7 @@ impl World {
 }
 
 /// A whole swap through the engine: its status reports pass through every
-/// step to the swap, the tray's tracker says the lock and the NEX once
+/// step to the swap, the tray's tracker says the lock and the NX once
 /// each, and each side has what it swapped for.
 #[test]
 #[ignore = "needs LATTICE_NODE_BIN and LATTICE_SWAP_BIN"]
@@ -621,7 +621,7 @@ fn a_swap_the_engine_reopens_mid_way_completes() {
     );
     again.assert_swapped(&id);
     // The relaunched app's tracker is new: it says the confirmed lock
-    // again, then the NEX, once each.
+    // again, then the NX, once each.
     assert_eq!(again.notices(), [Notice::Locked, Notice::Received]);
     world.assert_balances(&wallet);
 }

@@ -178,12 +178,12 @@ const CONNECT_RETRY_MS = 1_000;
 export const connecting = new EventTarget();
 
 /** A start refused for a swap the page does not show, a punished one the
- * shell resumed to ask its seller for the NEX, in plain words. */
+ * shell resumed to ask its seller for the NX, in plain words. */
 export async function plainly(e: Error): Promise<Error> {
   const busy = /swap (\S+) is in progress/.exec(e.message);
   if (busy === null) return e;
   const followed = await swapStatus().catch(() => null);
-  return followed?.swapId === busy[1] ? e : new Error("A past swap is asking its seller for your NEX; try again shortly.");
+  return followed?.swapId === busy[1] ? e : new Error("A past swap is asking its seller for your NX; try again shortly.");
 }
 
 /** Whether a status moved on from `before`: its step or a confirmation. */
